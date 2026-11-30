@@ -48,7 +48,7 @@
     "@iconify/tailwind4": "^1.2.3",
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.10",
-    "eslint": "^10.15.0",
+    "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-astro": "^3.2.2",
     "eslint-plugin-vue": "^10.12.1",
