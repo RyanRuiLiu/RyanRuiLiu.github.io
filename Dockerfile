@@ -1,4 +1,4 @@
-FROM node:26 AS build
+FROM node:26.14.0 AS build
 ARG NPM_REGISTRY=https://registry.npmmirror.com
 ENV npm_config_registry=${NPM_REGISTRY}
 WORKDIR /app
@@ -7,8 +7,10 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm fetch
 COPY . .
 RUN pnpm install --offline --frozen-lockfile
-ENV SITE_URL=https://ryanliu.cn
-ENV PUBLIC_SHOW_ICP=true
+ARG SITE_URL=https://ryanliu.cn
+ARG PUBLIC_SHOW_ICP=true
+ENV SITE_URL=${SITE_URL}
+ENV PUBLIC_SHOW_ICP=${PUBLIC_SHOW_ICP}
 RUN pnpm build
 
 FROM caddy:2.11.9

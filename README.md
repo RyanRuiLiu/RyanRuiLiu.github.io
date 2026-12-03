@@ -138,7 +138,7 @@ pnpm test
   `https://ryanliu.cn/hooks/deploy-personal-website`
   完成部署。服务器侧由 Caddy 反向代理至容器。
 
-镜像构建使用 `pnpm fetch` 与离线安装，构建阶段写入 `SITE_URL`，并开启 `PUBLIC_SHOW_ICP`，因此备案信息只在自建域名部署中显示。
+镜像构建使用 `pnpm fetch` 与离线安装；`SITE_URL` 与 `PUBLIC_SHOW_ICP` 为构建参数，默认值见 Dockerfile，CI 可通过同名的仓库变量覆盖。备案信息只在自建域名部署中显示。
 
 CI 位于 `.github/workflows/ci.yml`，执行格式检查、脚本与组件检查、样式检查、Markdown 检查、依赖审计、类型检查、构建与 Playwright 测试。
 
@@ -148,3 +148,5 @@ CI 位于 `.github/workflows/ci.yml`，执行格式检查、脚本与组件检�
 cp .env.example .env   # 按需修改；该文件不入库
 docker compose up -d --build
 ```
+
+本地 `.env` 仅服务 Astro 开发；服务器部署由 infra 写入 `/opt/personal-website/compose.env`，供 Compose 解析 `IMAGE`。

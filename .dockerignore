@@ -1,11 +1,19 @@
+# 版本控制与工具
 .git
 .github
 .vscode
 .astro
-dist
+
+# 依赖与构建产物
 node_modules
+dist
+
+# 环境文件
 .env
 .env.*
+compose.env
+
+# 非镜像内容
 README.md
 AGENTS.md
 .playwright-mcp
