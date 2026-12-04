@@ -5,15 +5,19 @@ services:
       context: .
       dockerfile: Dockerfile
     restart: unless-stopped
+    # 镜像内建 www-data（Alpine UID/GID 82），与其余容器一致使用非 root 用户。
+    user: "82:82"
     read_only: true
     tmpfs:
       - /tmp
+      - /config:mode=1777
+      - /data:mode=1777
     cap_drop:
       - ALL
     security_opt:
       - no-new-privileges:true
     healthcheck:
-      test: ["CMD", "caddy", "version"]
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:2019/config/"]
     networks:
       - web
 
