@@ -12,6 +12,8 @@ services:
       - ALL
     security_opt:
       - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "caddy", "version"]
     networks:
       - web
 
