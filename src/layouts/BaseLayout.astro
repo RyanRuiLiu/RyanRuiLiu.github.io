@@ -17,6 +17,11 @@ interface Props {
   article?: boolean;
   publishedTime?: string;
   noindex?: boolean;
+  articleData?: {
+    headline: string;
+    description: string;
+    datePublished: string;
+  };
 }
 const {
   title,
@@ -27,6 +32,7 @@ const {
   article = false,
   publishedTime,
   noindex = false,
+  articleData,
 } = Astro.props;
 const posts = (await getPosts()).map(summarize);
 const pageTitle = title
@@ -34,6 +40,42 @@ const pageTitle = title
   : `${siteInfo.title} · ${siteInfo.titleSuffix}`;
 const canonical = new URL(Astro.url.pathname, siteInfo.url);
 const showFiling = import.meta.env.PUBLIC_SHOW_ICP === "true";
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      name: siteInfo.title,
+      url: siteInfo.url,
+      inLanguage: siteInfo.language,
+    },
+    {
+      "@type": "Person",
+      name: personalInfo.name,
+      url: siteInfo.url,
+      image: new URL(personalInfo.avatar, siteInfo.url).href,
+      sameAs: [personalInfo.github],
+    },
+    ...(articleData
+      ? [
+          {
+            "@type": "BlogPosting",
+            headline: articleData.headline,
+            description: articleData.description,
+            datePublished: articleData.datePublished,
+            image: new URL(welcomeConfig.bgImage, siteInfo.url).href,
+            mainEntityOfPage: canonical.href,
+            author: {
+              "@type": "Person",
+              name: personalInfo.name,
+              url: siteInfo.url,
+            },
+            inLanguage: siteInfo.language,
+          },
+        ]
+      : []),
+  ],
+};
 ---
 
 <!doctype html>
@@ -69,6 +111,10 @@ const showFiling = import.meta.env.PUBLIC_SHOW_ICP === "true";
       content={new URL(welcomeConfig.bgImage, siteInfo.url)}
     />
     <link rel="canonical" href={canonical} />
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")}
+    />
     <link
       rel="alternate"
       type="application/rss+xml"

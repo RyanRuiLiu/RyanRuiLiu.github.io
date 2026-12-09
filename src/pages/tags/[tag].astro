@@ -1,0 +1,30 @@
+---
+import { t } from "../../i18n";
+import BlogLayout from "../../layouts/BlogLayout.astro";
+import PostFeed from "../../components/posts/PostFeed.vue";
+import PostListFallback from "../../components/posts/PostListFallback.astro";
+import { getPosts, summarize } from "../../lib/posts";
+
+export async function getStaticPaths() {
+  const posts = (await getPosts()).map(summarize);
+  const tags = [...new Set(posts.flatMap((post) => post.tags))];
+  return tags.map((tag) => ({ params: { tag } }));
+}
+
+const tag = Astro.params.tag!;
+const posts = (await getPosts())
+  .map(summarize)
+  .filter((post) => post.tags.includes(tag));
+const title = `# ${tag}`;
+const description = t("post.archiveIntro", { count: posts.length });
+---
+
+<BlogLayout
+  title={title}
+  description={description}
+  heroTitle={title}
+  heroSubtitle={description}
+>
+  <PostFeed posts={posts} lockedTag={tag} heading={title} client:load />
+  <PostListFallback posts={posts} />
+</BlogLayout>

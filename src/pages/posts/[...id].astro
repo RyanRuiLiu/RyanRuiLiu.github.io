@@ -29,6 +29,11 @@ const older = posts[index + 1];
   heroSubtitle={t("article.heroSubtitle")}
   article
   publishedTime={post.data.date.toISOString()}
+  articleData={{
+    headline: post.data.title,
+    description: post.data.description,
+    datePublished: post.data.date.toISOString(),
+  }}
 >
   <div class="reading-progress" id="reading-progress" aria-hidden="true"></div>
   <div class="shell article-layout">
@@ -38,10 +43,7 @@ const older = posts[index + 1];
         {t("article.back")}
       </a>
       <header class="article-header">
-        <a
-          class="chip"
-          href={`/posts/?category=${encodeURIComponent(post.data.category)}`}
-        >
+        <a class="chip" href={`/categories/${post.data.category}/`}>
           {categoryLabel(post.data.category)}
         </a>
         <h1>{post.data.title}</h1>
@@ -86,7 +88,7 @@ const older = posts[index + 1];
       <div class="article-tools">
         <div class="article-tags">
           {post.data.tags.map((tag) => (
-            <a class="chip" href={`/posts/?tag=${encodeURIComponent(tag)}`}>
+            <a class="chip" href={`/tags/${encodeURIComponent(tag)}/`}>
               # {tag}
             </a>
           ))}

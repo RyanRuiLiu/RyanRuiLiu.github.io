@@ -1,0 +1,33 @@
+---
+import { t } from "../../i18n";
+import BlogLayout from "../../layouts/BlogLayout.astro";
+import PostFeed from "../../components/posts/PostFeed.vue";
+import PostListFallback from "../../components/posts/PostListFallback.astro";
+import { categories, getPosts, summarize } from "../../lib/posts";
+import { categoryLabel } from "../../data/post-options";
+
+export function getStaticPaths() {
+  return categories.map((category) => ({ params: { category } }));
+}
+
+const category = Astro.params.category!;
+const posts = (await getPosts())
+  .map(summarize)
+  .filter((post) => post.category === category);
+const description = t("post.archiveIntro", { count: posts.length });
+---
+
+<BlogLayout
+  title={categoryLabel(category)}
+  description={description}
+  heroTitle={categoryLabel(category)}
+  heroSubtitle={description}
+>
+  <PostFeed
+    posts={posts}
+    lockedCategory={category}
+    heading={categoryLabel(category)}
+    client:load
+  />
+  <PostListFallback posts={posts} />
+</BlogLayout>

@@ -8,9 +8,15 @@ import {
   categoryLabel,
   normalizeCategory,
 } from "../../data/post-options";
-const props = defineProps<{ posts: PostSummary[]; archive?: boolean }>();
-const category = ref("");
-const tag = ref("");
+const props = defineProps<{
+  posts: PostSummary[];
+  archive?: boolean;
+  lockedCategory?: string;
+  lockedTag?: string;
+  heading?: string;
+}>();
+const category = ref(props.lockedCategory ?? "");
+const tag = ref(props.lockedTag ?? "");
 const month = ref("");
 const query = ref("");
 const page = ref(1);
@@ -53,8 +59,9 @@ function syncUrl() {
 }
 function readUrl() {
   const params = new URLSearchParams(window.location.search);
-  category.value = normalizeCategory(params.get("category") || "");
-  tag.value = params.get("tag") || "";
+  category.value =
+    props.lockedCategory ?? normalizeCategory(params.get("category") || "");
+  tag.value = props.lockedTag ?? (params.get("tag") || "");
   month.value = params.get("month") || "";
   query.value = params.get("q") || "";
   const value = Number(params.get("page"));
@@ -117,14 +124,21 @@ onUnmounted(() => window.removeEventListener("popstate", readUrl));
     </div>
     <div v-else class="feed-title">
       <h2>
-        <span class="icon-[lucide--notebook-pen]"></span>{{ t("post.latest")
-        }}<small>{{ t("post.latestEyebrow") }}</small>
+        <span class="icon-[lucide--notebook-pen]"></span
+        >{{ heading || t("post.latest")
+        }}<small v-if="!lockedCategory && !lockedTag">{{
+          t("post.latestEyebrow")
+        }}</small>
       </h2>
       <span class="feed-count">{{
         t("post.records", { count: posts.length })
       }}</span>
     </div>
-    <div class="feed-tabs card" :aria-label="t('sidebar.categories')">
+    <div
+      v-if="!lockedCategory && !lockedTag"
+      class="feed-tabs card"
+      :aria-label="t('sidebar.categories')"
+    >
       <button
         :class="{ selected: !category && !tag && !month }"
         :aria-pressed="!category && !tag && !month"
@@ -143,7 +157,11 @@ onUnmounted(() => window.removeEventListener("popstate", readUrl));
       </button>
     </div>
     <div
-      v-if="tag || month || (category && !categoryNames.includes(category))"
+      v-if="
+        !lockedCategory &&
+        !lockedTag &&
+        (tag || month || (category && !categoryNames.includes(category)))
+      "
       class="filter-summary"
     >
       <span>{{
@@ -169,9 +187,9 @@ onUnmounted(() => window.removeEventListener("popstate", readUrl));
             <span v-if="post.featured" class="pin"
               ><span class="icon-[lucide--pin]"></span
               >{{ t("post.featured") }}</span
-            ><a
-              :href="`/posts/?category=${encodeURIComponent(post.category)}`"
-              >{{ categoryLabel(post.category) }}</a
+            ><a :href="`/categories/${post.category}/`">{{
+              categoryLabel(post.category)
+            }}</a
             ><span class="meta-divider">/</span
             ><time :datetime="post.date">{{ formatDate(post.date) }}</time>
           </div>
@@ -184,7 +202,7 @@ onUnmounted(() => window.removeEventListener("popstate", readUrl));
               <a
                 v-for="item in post.tags.slice(0, 2)"
                 :key="item"
-                :href="`/posts/?tag=${encodeURIComponent(item)}`"
+                :href="`/tags/${encodeURIComponent(item)}/`"
                 ># {{ item }}</a
               >
             </div>

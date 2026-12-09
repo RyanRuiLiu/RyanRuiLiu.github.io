@@ -18,7 +18,7 @@ const tags = getTags(posts);
       {t("sidebar.categories")}
     </h2>
     {categories.map((category, index) => (
-      <a href={`/posts/?category=${encodeURIComponent(category)}`}>
+      <a href={`/categories/${category}/`}>
         <span>
           <span
             class={
@@ -48,7 +48,7 @@ const tags = getTags(posts);
     </h2>
     <div class="tag-cloud">
       {tags.map((tag) => (
-        <a class="chip" href={`/posts/?tag=${encodeURIComponent(tag)}`}>
+        <a class="chip" href={`/tags/${encodeURIComponent(tag)}/`}>
           {tag}
         </a>
       ))}
