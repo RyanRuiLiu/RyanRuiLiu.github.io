@@ -440,7 +440,12 @@ test("SEO metadata, official sitemap, and RSS consistency", async ({
       (entry) => entry.textContent!,
     );
   }, xml);
-  expect(locations).toHaveLength(13);
+  await page.goto("/");
+  const tagCount = await page.locator(".tag-cloud a").count();
+  const categoryCount = await page.locator(".category-panel > a").count();
+  const rssResponse = await request.get("/rss.xml");
+  const itemCount = ((await rssResponse.text()).match(/<item>/g) ?? []).length;
+  expect(locations).toHaveLength(itemCount + tagCount + categoryCount + 5);
   expect(locations).toContain(canonical);
   expect(
     locations.some((url) =>
