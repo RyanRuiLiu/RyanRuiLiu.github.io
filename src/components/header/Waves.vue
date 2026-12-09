@@ -4,7 +4,7 @@
   <div class="w-full overflow-hidden leading-none">
     <!-- Wave SVG -->
     <svg
-      class="relative -mb-[7px] h-[15vh] max-h-[150px] min-h-[100px] w-full"
+      class="relative -mb-[7px] h-[44px] w-full"
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 24 150 28"
       preserveAspectRatio="none"
@@ -22,19 +22,19 @@
           href="#gentle-wave"
           x="48"
           y="0"
-          class="wave-layer fill-kanadeLight/70 dark:fill-kanadeDark/70"
+          class="wave-layer fill-kanadeLight/70"
         />
         <use
           href="#gentle-wave"
           x="48"
-          y="3"
-          class="wave-layer fill-kanadeLight/50 dark:fill-kanadeDark/50"
+          y="6"
+          class="wave-layer fill-kanadeLight/50"
         />
         <use
           href="#gentle-wave"
           x="48"
-          y="7"
-          class="wave-layer fill-kanadeLight dark:fill-kanadeDark"
+          y="13"
+          class="wave-layer fill-kanadeLight"
         />
       </g>
     </svg>

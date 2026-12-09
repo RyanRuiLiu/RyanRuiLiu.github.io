@@ -137,6 +137,7 @@ onUnmounted(() => {
 
 <style scoped>
 .nav-header {
+  --brand-caret: #b6d7f5;
   position: fixed;
   inset: 0 0 auto;
   height: 70px;
@@ -184,7 +185,7 @@ onUnmounted(() => {
   white-space: nowrap;
 }
 .brand-caret {
-  color: #ffb4ca;
+  color: var(--brand-caret);
 }
 .brand--loop .brand-caret {
   animation: brand-caret 1s steps(1, end) infinite;
@@ -258,7 +259,7 @@ nav a.active > span:last-child::after {
   background: color-mix(in srgb, var(--card) 92%, transparent);
   color: var(--text);
   backdrop-filter: blur(18px);
-  box-shadow: 0 3px 18px #4b314511;
+  box-shadow: 0 3px 18px #1f23280f;
 }
 .scrolled nav a.active,
 .scrolled .brand-flower {

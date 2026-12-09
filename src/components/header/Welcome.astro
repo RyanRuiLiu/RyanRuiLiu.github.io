@@ -43,6 +43,7 @@ const Heading = headingLevel === 1 ? "h1" : "h2";
 </section>
 <style>
   .welcome-section {
+    --hero-sparkle: #b6d7f5;
     position: relative;
     height: 450px;
     background-size: cover;
@@ -86,7 +87,7 @@ const Heading = headingLevel === 1 ? "h1" : "h2";
     font-size: 33px;
     margin-left: 12px;
     vertical-align: top;
-    color: #ffd1df;
+    color: var(--hero-sparkle);
   }
   .hero-content p {
     font-size: 15px;

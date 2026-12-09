@@ -5,7 +5,6 @@
     class="custom-scrollbar-thumb"
     :class="{
       'is-dragging': isDragging,
-      'dark-mode': isDark,
       'is-visible': isMouseInPage || isDragging,
     }"
     :style="thumbStyle"
@@ -23,21 +22,14 @@ const thumbHeight = ref(0);
 const startY = ref(0);
 const startScrollTop = ref(0);
 const showScrollbar = ref(false);
-const isDark = ref(false);
 const isMouseInPage = ref(true);
 let initializationTimer: ReturnType<typeof setTimeout> | undefined;
 let contentObserver: MutationObserver | undefined;
-let themeObserver: MutationObserver | undefined;
 
 const thumbStyle = computed(() => ({
   height: `${thumbHeight.value}px`,
   transform: `translateY(${scrollPercentage.value}px) ${isMouseInPage.value || isDragging.value ? "translateX(0)" : "translateX(20px)"}`,
 }));
-
-// Update the theme state.
-const updateThemeState = () => {
-  isDark.value = document.documentElement.classList.contains("dark");
-};
 
 const updateScrollbar = () => {
   const scrollHeight = document.documentElement.scrollHeight;
@@ -106,7 +98,6 @@ onMounted(() => {
   // Initialize after the page finishes loading.
   initializationTimer = setTimeout(() => {
     updateScrollbar();
-    updateThemeState();
   }, 100);
 
   window.addEventListener("scroll", updateScrollbar);
@@ -119,21 +110,11 @@ onMounted(() => {
   // Observe DOM changes.
   contentObserver = new MutationObserver(updateScrollbar);
   contentObserver.observe(document.body, { childList: true, subtree: true });
-
-  // Observe theme changes.
-  themeObserver = new MutationObserver(() => {
-    updateThemeState();
-  });
-  themeObserver.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ["class"],
-  });
 });
 
 onUnmounted(() => {
   clearTimeout(initializationTimer);
   contentObserver?.disconnect();
-  themeObserver?.disconnect();
   if (isDragging.value) stopDrag();
   window.removeEventListener("scroll", updateScrollbar);
   window.removeEventListener("resize", updateScrollbar);
@@ -160,9 +141,7 @@ onUnmounted(() => {
   transform: translateX(20px);
   pointer-events: auto;
 
-  /* Light theme */
-  background: linear-gradient(135deg, #ff9ec8 0%, #ffb8d9 50%, #ffc9e5 100%);
-  box-shadow: 0 2px 6px rgba(255, 158, 200, 0.5);
+  background: var(--scrollbar-thumb);
 }
 
 .custom-scrollbar-thumb.is-visible {
@@ -172,24 +151,11 @@ onUnmounted(() => {
 
 .custom-scrollbar-thumb:hover,
 .custom-scrollbar-thumb.is-dragging {
-  width: 10px;
+  width: 8px;
   opacity: 1 !important;
-  background: linear-gradient(135deg, #ff7eb3 0%, #ff9ec8 50%, #ffb8d9 100%);
-  box-shadow: 0 4px 12px rgba(255, 126, 179, 0.5);
+  background: var(--scrollbar-thumb-hover);
 }
 .custom-scrollbar-thumb.is-dragging {
   transition: none;
-}
-
-/* Dark theme */
-.custom-scrollbar-thumb.dark-mode {
-  background: linear-gradient(135deg, #8b5cf6 0%, #a78bfa 50%, #c4b5fd 100%);
-  box-shadow: 0 2px 6px rgba(139, 92, 246, 0.4);
-}
-
-.custom-scrollbar-thumb.dark-mode:hover,
-.custom-scrollbar-thumb.dark-mode.is-dragging {
-  background: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 50%, #a78bfa 100%);
-  box-shadow: 0 4px 12px rgba(124, 58, 237, 0.6);
 }
 </style>

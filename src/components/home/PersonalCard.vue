@@ -90,7 +90,7 @@ const props = defineProps<{ posts: PostSummary[] }>();
   height: 83px;
   border-radius: 26px;
   border: 4px solid var(--card);
-  box-shadow: 0 3px 10px #98637a15;
+  box-shadow: 0 3px 10px #1f232812;
   object-fit: cover;
   transition: transform 0.3s;
 }
@@ -105,7 +105,7 @@ const props = defineProps<{ posts: PostSummary[] }>();
   height: 13px;
   border-radius: 50%;
   border: 3px solid var(--card);
-  background: #96bf99;
+  background: var(--success);
 }
 h2 {
   margin: 7px 0 1px;

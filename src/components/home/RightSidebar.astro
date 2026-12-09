@@ -77,6 +77,11 @@ const months = [...new Set(posts.map((p) => p.date.slice(0, 7)))];
   </section>
 </aside>
 <style>
+  .right-sidebar {
+    --recent-index: #8cadc9;
+    --quote-mark: #c9d1d9;
+    --quote-flower: #8cadc91a;
+  }
   .notice-card {
     background: linear-gradient(135deg, var(--card), var(--accent-soft));
   }
@@ -115,7 +120,7 @@ const months = [...new Set(posts.map((p) => p.date.slice(0, 7)))];
     flex: 0 0 18px;
     white-space: nowrap;
     font: 13px var(--font-narrow);
-    color: #d7b1bf;
+    color: var(--recent-index);
     line-height: 1.7;
   }
   .recent-panel h3 {
@@ -154,7 +159,7 @@ const months = [...new Set(posts.map((p) => p.date.slice(0, 7)))];
     font-family: var(--font-body);
     font-size: 50px;
     line-height: 1;
-    color: #ddb4c0;
+    color: var(--quote-mark);
   }
   .quote-card p {
     white-space: pre-line;
@@ -173,7 +178,7 @@ const months = [...new Set(posts.map((p) => p.date.slice(0, 7)))];
     right: -13px;
     bottom: -42px;
     font-size: 130px;
-    color: #e6b4c41a;
+    color: var(--quote-flower);
     line-height: 1.2;
   }
   .site-notes {

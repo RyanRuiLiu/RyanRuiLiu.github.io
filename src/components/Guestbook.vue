@@ -447,6 +447,13 @@ function tilt(id: string) {
 </template>
 
 <style scoped>
+.guestbook {
+  --stamp-border: #8cadc9;
+  --stamp-outline: #c9d1d980;
+  --board-dot: #8cadc93d;
+  --empty-border: #c9d1d9;
+  --empty-arrow: #8cadc9;
+}
 .welcome-note .message-main p,
 .inspiration-note > p {
   white-space: pre-line;
@@ -487,8 +494,8 @@ function tilt(id: string) {
   width: 91px;
   height: 91px;
   flex-shrink: 0;
-  border: 1px dashed #db9baf;
-  outline: 1px solid #e8c2cd80;
+  border: 1px dashed var(--stamp-border);
+  outline: 1px solid var(--stamp-outline);
   outline-offset: 5px;
   border-radius: 50%;
   color: var(--accent);
@@ -819,7 +826,7 @@ textarea.paper-input {
   color: var(--accent);
 }
 .form-error {
-  color: #c65d69;
+  color: var(--error);
 }
 .local-notice {
   display: flex;
@@ -894,7 +901,7 @@ textarea.paper-input {
 .wall-canvas {
   min-height: 630px;
   padding: 37px 27px 22px;
-  background-image: radial-gradient(#c9acb33d 0.9px, transparent 0.9px);
+  background-image: radial-gradient(var(--board-dot) 0.9px, transparent 0.9px);
   background-size: 17px 17px;
 }
 .note-grid {
@@ -1076,7 +1083,7 @@ textarea.paper-input {
   min-height: 241px;
   padding: 20px 12px;
   background: transparent;
-  border: 1px dashed #d9b5c1;
+  border: 1px dashed var(--empty-border);
   border-radius: 4px;
   color: var(--muted);
   transform: rotate(-1deg);
@@ -1105,7 +1112,7 @@ textarea.paper-input {
   bottom: 22px;
   left: 24px;
   font: 35px var(--font-body);
-  color: #ce9ead;
+  color: var(--empty-arrow);
   transform: rotate(-25deg);
   opacity: 0.7;
 }

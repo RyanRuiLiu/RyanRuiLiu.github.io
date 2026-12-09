@@ -2,9 +2,7 @@
 
 <template>
   <div class="flex flex-col">
-    <div
-      class="main-container relative flex-1 bg-kanadeLight text-kanadeDark dark:bg-kanadeDark dark:text-kanadeLight"
-    >
+    <div class="main-container relative flex-1">
       <slot />
     </div>
   </div>
