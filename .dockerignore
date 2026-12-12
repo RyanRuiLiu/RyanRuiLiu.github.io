@@ -1,7 +1,12 @@
 # 版本控制与工具
 .git
 .github
+.gitignore
+.gitattributes
+.editorconfig
 .vscode
+.idea
+.zcode
 .astro
 
 # 依赖与构建产物
@@ -16,6 +21,21 @@ compose.env
 # 非镜像内容
 README.md
 AGENTS.md
+tests
+.prettierrc.json
+.prettierignore
+.markdownlint-cli2.jsonc
+eslint.config.ts
+stylelint.config.ts
+playwright.config.ts
 .playwright-mcp
 test-results
 playwright-report
+
+# 操作系统与工具缓存
+.DS_Store
+Thumbs.db
+.eslintcache
+.stylelintcache
+npm-debug.log*
+pnpm-debug.log*
