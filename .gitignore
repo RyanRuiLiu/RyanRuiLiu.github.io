@@ -23,8 +23,9 @@ pnpm-debug.log*
 compose.env
 !.env.example
 
-# macOS 专用文件
+# 操作系统文件
 .DS_Store
+Thumbs.db
 
 # JetBrains 配置目录
 .idea/
