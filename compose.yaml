@@ -17,7 +17,7 @@ services:
     security_opt:
       - no-new-privileges:true
     healthcheck:
-      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:2019/config/"]
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/healthz"]
     networks:
       - web
 

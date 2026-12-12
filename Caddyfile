@@ -1,4 +1,9 @@
 :80 {
-	root * /srv
-	file_server
+	handle /healthz {
+		respond "ok" 200
+	}
+	handle {
+		root * /srv
+		file_server
+	}
 }
