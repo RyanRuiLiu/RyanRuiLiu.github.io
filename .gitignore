@@ -30,9 +30,6 @@ Thumbs.db
 # JetBrains 配置目录
 .idea/
 
-# 工具工作区
-.zcode/
-
 # 本地预览与浏览器测试产物
 .playwright-mcp/
 test-results/

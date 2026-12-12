@@ -6,7 +6,6 @@
 .editorconfig
 .vscode
 .idea
-.zcode
 .astro
 
 # 依赖与构建产物
