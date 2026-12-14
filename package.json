@@ -47,7 +47,7 @@
     "@iconify-json/simple-icons": "^1.2.104",
     "@iconify/tailwind4": "^1.2.3",
     "@playwright/test": "^1.65.1",
-    "@types/node": "^26.6.10",
+    "@types/node": "^26.6.12",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",
     "eslint-plugin-astro": "^3.2.2",
