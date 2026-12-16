@@ -17,7 +17,7 @@ Ryan Liu 的个人网站，部署于 [ryanliu.cn](https://ryanliu.cn)，基于 A
 
 ## 环境要求
 
-- Node.js 26
+- Node.js 26.15.0
 - pnpm 12.23.0
 
 `package.json` 已声明 `packageManager`，启用 Corepack 时会自动使用对应版本。
@@ -149,4 +149,4 @@ cp .env.example .env   # 按需修改；该文件不入库
 docker compose up -d --build
 ```
 
-本地 `.env` 仅服务 Astro 开发；服务器部署由 infra 写入 `/opt/personal-website/compose.env`，供 Compose 解析 `IMAGE`。
+本地 `.env` 仅服务 Astro 开发；服务器部署由 infra 的 `projects.json` 提供镜像名并写入 `/opt/personal-website/compose.env`，供 Compose 解析 `IMAGE`。该项目没有登记持久化备份对象，容器的 `/data` 与 `/config` 均为 tmpfs。
