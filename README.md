@@ -18,7 +18,7 @@ Ryan Liu 的个人网站，部署于 [ryanliu.cn](https://ryanliu.cn)，基于 A
 ## 环境要求
 
 - Node.js 26.15.0
-- pnpm 12.23.0
+- pnpm 12.29.0
 
 `package.json` 已声明 `packageManager`，启用 Corepack 时会自动使用对应版本。
 
