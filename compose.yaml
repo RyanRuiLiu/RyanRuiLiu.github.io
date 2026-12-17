@@ -1,3 +1,6 @@
+# 平台约定（infra 仓库）：镜像由 CI 构建、按 digest 部署；compose.env 提供 IMAGE，
+# 部署脚本注入 TAG（main@sha256:...）。容器日志走主机 journald，不在 compose 里配置 logging。
+# 入口由平台 Caddy 在外部 web 网络上反代到 personal-website:80；应用不发布公网端口。
 services:
   personal-website:
     image: ${IMAGE:-personal-website}:${TAG:-local}
