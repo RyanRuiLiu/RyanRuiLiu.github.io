@@ -1,4 +1,4 @@
-name: CI
+name: ci
 
 on:
   push:
@@ -10,7 +10,8 @@ permissions:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  # 只取消 PR 的过期运行，避免 main 上的质量门与部署链被中途取消。
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   test:

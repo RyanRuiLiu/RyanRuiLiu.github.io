@@ -2,7 +2,7 @@ FROM node:26.15.0 AS build
 ARG NPM_REGISTRY=https://registry.npmmirror.com
 ENV npm_config_registry=${NPM_REGISTRY}
 WORKDIR /app
-RUN npm install --global pnpm@12.23.0
+RUN npm install --global pnpm@12.29.0
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm fetch
 COPY . .
