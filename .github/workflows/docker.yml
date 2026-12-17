@@ -24,7 +24,6 @@ jobs:
     permissions:
       contents: read
     uses: RyanRuiLiu/.github/.github/workflows/docker.yml@228944adf8672fe58f5824c01b6f9656b60b6a33
-    timeout-minutes: 10
     with:
       tags: |
         type=ref,event=branch
@@ -52,7 +51,6 @@ jobs:
       group: deploy-personal-website
       cancel-in-progress: false
     uses: RyanRuiLiu/.github/.github/workflows/deploy.yml@228944adf8672fe58f5824c01b6f9656b60b6a33
-    timeout-minutes: 10
     with:
       hook: deploy-personal-website
       digest: ${{ needs.docker.outputs.digest }}
