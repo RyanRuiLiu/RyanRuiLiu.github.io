@@ -361,7 +361,6 @@ function tilt(id: string) {
             <article
               class="sticky-note paper welcome-note"
               data-color="rose"
-              style="--tilt: -1.2deg"
               :aria-label="t('guestbook.welcomeLabel')"
             >
               <span class="paper-tape" aria-hidden="true"></span>
@@ -395,7 +394,6 @@ function tilt(id: string) {
               v-if="!messages.length"
               class="sticky-note paper inspiration-note"
               data-color="mint"
-              style="--tilt: 1.6deg"
               :aria-label="t('guestbook.inspirationLabel')"
             >
               <span class="paper-tape" aria-hidden="true"></span>
@@ -1046,7 +1044,11 @@ textarea.paper-input {
   );
   border-radius: 3px 0 0 0;
 }
+.welcome-note {
+  --tilt: -1.2deg;
+}
 .inspiration-note {
+  --tilt: 1.6deg;
   margin-top: 19px;
   min-height: 275px;
 }
