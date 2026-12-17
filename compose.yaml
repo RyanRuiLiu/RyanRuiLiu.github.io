@@ -3,7 +3,7 @@
 # 入口由平台 Caddy 在外部 web 网络上反代到 personal-website:80；应用不发布公网端口。
 services:
   personal-website:
-    image: ${IMAGE:-personal-website}:${TAG:-local}
+    image: ${IMAGE}:${TAG}
     build:
       context: .
       dockerfile: Dockerfile
@@ -13,8 +13,8 @@ services:
     read_only: true
     tmpfs:
       - /tmp
-      - /config:mode=1777
-      - /data:mode=1777
+      - /config
+      - /data
     cap_drop:
       - ALL
     security_opt:
