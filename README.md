@@ -67,14 +67,14 @@ pnpm dev
 ├── src/
 │   ├── components/          # 页头、搜索、侧栏、文章列表、留言墙等组件
 │   ├── content/posts/       # Markdown 文章
-│   ├── data/                # 分类、封面等选项
+│   ├── data/                # 分类、封面、站点图标等选项
 │   ├── i18n/                # 文案字典与翻译函数
 │   ├── layouts/             # 页面布局
 │   ├── lib/                 # 文章读取与摘要
 │   ├── pages/               # 路由（首页、文章、关于、友链、留言、RSS、sitemap）
 │   ├── styles/              # 全局样式与主题变量
 │   ├── config.ts            # 站点信息聚合
-│   └── site.config.json     # 站点名称、作者、导航、社交链接、备案信息
+│   └── site.config.json     # 站点名称、主题色、作者、导航、社交链接、备案信息
 ├── tests/                   # Playwright 测试
 ├── astro.config.ts          # Astro 配置
 ├── eslint.config.ts         # ESLint 配置
@@ -85,6 +85,8 @@ pnpm dev
 ├── compose.yaml             # 服务器部署编排
 └── Dockerfile               # 镜像构建
 ```
+
+站点图标文件在 `public/`，文件名固定以保证被搜索引擎与浏览器缓存后 URL 稳定；页面 `<link>` 声明与 Web App Manifest 的图标列表统一来自 `src/data/site-icons.ts`。替换图标时同步修改该处的格式与尺寸声明，`tests/seo.spec.ts` 会校验声明与文件实际内容一致。
 
 ## 内容写作
 

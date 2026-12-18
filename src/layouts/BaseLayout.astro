@@ -35,9 +35,7 @@ const {
   articleData,
 } = Astro.props;
 const posts = (await getPosts()).map(summarize);
-const pageTitle = title
-  ? `${title} · ${siteInfo.title}`
-  : `${siteInfo.title} · ${siteInfo.titleSuffix}`;
+const pageTitle = title ? `${title} · ${siteInfo.title}` : siteInfo.fullTitle;
 const canonical = new URL(Astro.url.pathname, siteInfo.url);
 const showFiling = import.meta.env.PUBLIC_SHOW_ICP === "true";
 const jsonLd = {
@@ -82,14 +80,17 @@ const jsonLd = {
 <html lang={siteInfo.language}>
   <head>
     <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href={siteInfo.favicon} />
+    {siteInfo.icons.links.map(({ rel, href, type, sizes }) => (
+      <link rel={rel} href={href} type={type} sizes={sizes} />
+    ))}
+    <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     <meta name="keywords" content={siteInfo.keywords.join(", ")} />
     <meta name="author" content={personalInfo.name} />
     {noindex && <meta name="robots" content="noindex, follow" />}
-    <meta name="theme-color" content="#f6f8fa" />
+    <meta name="theme-color" content={siteInfo.themeColor} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:site_name" content={siteInfo.title} />

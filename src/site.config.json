@@ -3,7 +3,7 @@
   "site": {
     "name": "Ryan Liu",
     "logoText": "Ryan Liu",
-    "favicon": "/favicon.svg",
+    "themeColor": "#f6f8fa",
     "keywords": {
       "zh-CN": ["Ryan Liu", "个人博客", "前端开发", "Astro", "生活记录"]
     }

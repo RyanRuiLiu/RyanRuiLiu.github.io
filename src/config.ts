@@ -1,14 +1,16 @@
 import settings from "./site.config.json" with { type: "json" };
+import { iconLinks, manifestIcons } from "./data/site-icons";
 import { language, locale, ogLocale, t, type TranslationKey } from "./i18n";
 
 // Configure language and identity in site.config.json; edit copy in i18n/*.json.
 export const siteInfo = {
   title: settings.site.name,
-  titleSuffix: t("site.titleSuffix"),
+  fullTitle: `${settings.site.name} · ${t("site.titleSuffix")}`,
   language,
   locale: ogLocale,
   dateLocale: locale,
-  favicon: settings.site.favicon,
+  themeColor: settings.site.themeColor,
+  icons: { links: iconLinks, manifest: manifestIcons },
   description: t("site.description"),
   keywords: settings.site.keywords[language],
   // SITE comes from astro.config.mjs and is shared by all generated metadata.

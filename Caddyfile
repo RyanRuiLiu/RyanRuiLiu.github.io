@@ -4,6 +4,7 @@
 	}
 	handle {
 		root * /srv
+		header /manifest.webmanifest Content-Type "application/manifest+json"
 		file_server
 	}
 }
