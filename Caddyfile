@@ -4,6 +4,7 @@
 	}
 	handle {
 		root * /srv
+		encode zstd gzip
 		header /manifest.webmanifest Content-Type "application/manifest+json"
 		file_server
 	}

@@ -88,6 +88,8 @@ pnpm dev
 
 站点图标文件在 `public/`，文件名固定以保证被搜索引擎与浏览器缓存后 URL 稳定；页面 `<link>` 声明与 Web App Manifest 的图标列表统一来自 `src/data/site-icons.ts`。替换图标时同步修改该处的格式与尺寸声明，`tests/seo.spec.ts` 会校验声明与文件实际内容一致。
 
+横版文字标志 `public/logo-wordmark.svg`（浅色）与 `public/logo-wordmark-dark.svg`（深色）使用 Gelasio 600 字重转曲，同名 `.png` 为 740×200 的透明底导出；供 Casdoor 等站外场景使用，不参与站点页面渲染。
+
 ## 内容写作
 
 文章位于 `src/content/posts/`，新增 Markdown 文件即可发布。文件头字段由 `src/content.config.ts` 校验：
