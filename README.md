@@ -88,7 +88,7 @@ pnpm dev
 
 站点图标文件在 `public/`，文件名固定以保证被搜索引擎与浏览器缓存后 URL 稳定；页面 `<link>` 声明与 Web App Manifest 的图标列表统一来自 `src/data/site-icons.ts`。替换图标时同步修改该处的格式与尺寸声明，`tests/seo.spec.ts` 会校验声明与文件实际内容一致。
 
-方形 R 图标与横版文字标志（`public/logo-wordmark.svg` 浅色、`logo-wordmark-dark.svg` 深色，及同名 932×248 PNG）均使用 Playfair Display 700 转曲，横版供站外使用，不参与页面渲染。方形图标浅色背景用 `/favicon.svg` 或 `/favicon-512x512.png`，深色背景用 `/logo-mark-dark.png`（512×512）。
+方形 R 图标与横版文字标志（`public/logo-wordmark.svg` 浅色、`logo-wordmark-dark.svg` 深色，及同名 466×124 PNG）均使用 Playfair Display 700 转曲，横版供站外使用，不参与页面渲染。方形图标浅色背景用 `/favicon.svg` 或 `/favicon-512x512.png`，深色背景用 `/logo-mark-dark.png`（512×512）。
 
 ## 内容写作
 
