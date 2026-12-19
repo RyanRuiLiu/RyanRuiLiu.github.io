@@ -45,7 +45,7 @@ pnpm dev
 | `pnpm lint:fix`     | 自动修复 ESLint 问题                     |
 | `pnpm lint:css`     | 使用 Stylelint 检查样式                  |
 | `pnpm lint:md`      | 使用 markdownlint 检查 Markdown          |
-| `pnpm verify:quick` | 快速验证：格式、检查与构建，不执行测试     |
+| `pnpm verify:quick` | 快速验证：格式、检查与构建，不执行测试   |
 | `pnpm verify`       | 全量验证：快速验证加 Playwright 测试     |
 | `pnpm test`         | 构建后运行全部 Playwright 测试           |
 | `pnpm test:e2e`     | 在已有 `dist/` 上运行 Playwright 测试    |
